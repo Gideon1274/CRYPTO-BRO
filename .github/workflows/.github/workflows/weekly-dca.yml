@@ -1,1 +1,21 @@
-pip install requests alphasquared-py
+name: Weekly BTC Risk Check
+
+on:
+  schedule:
+    # Runs every Monday at 8:00 AM PHT (00:00 UTC)
+    - cron: '0 0 * * 1'
+  workflow_dispatch: # Lets you test it manually anytime
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests alphasquared-py
+      - run: python check_risk.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          ALPHASQUARED_API_KEY: ${{ secrets.ALPHASQUARED_API_KEY }}
