@@ -1,17 +1,13 @@
 import os
 import requests
+from alphasquared import AlphaSquared
 
 DISCORD_WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
-ALPHASQUARED_API_URL = os.environ["ALPHASQUARED_API_URL"]  # From your dashboard
 ALPHASQUARED_API_KEY = os.environ["ALPHASQUARED_API_KEY"]
 
 def get_btc_risk():
-    headers = {"Authorization": f"Bearer {ALPHASQUARED_API_KEY}"}
-    resp = requests.get(ALPHASQUARED_API_URL, headers=headers, timeout=15)
-    resp.raise_for_status()
-    data = resp.json()
-    # Adjust the JSON key below to match AlphaSquared's exact response field
-    return float(data["risk"])
+    api = AlphaSquared(ALPHASQUARED_API_KEY)
+    return float(api.get_current_risk("BTC"))
 
 def get_action(risk):
     if risk < 20:
